@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <title>Document</title>
+</head>
+<body class=" bg-gray-100">
+    <header class="bg-green-200">
+    <div class=" flex justify-between px-8 pb-3 max-w-[1280px] my-0 mx-auto">
+        <div class="flex items-center gap-3 ">
+            <i class="fa-solid fa-seedling text-5xl text-green-700"></i>
+            <div>
+                <p class="text-4xl text-green-900 font-bold">
+                    Flora<spam class="text-green-700">Desk</spam>
+                </p>
+                <p class="font-semibold">Péniière Digitale</p>
+            </div>
+            
+        </div>
+        <div>
+            <!-- <select name="ville" id="villme" valeu="Rabat">Rabat</select> -->
+            <p>24°C</p>
+        </div>
+    </div>
+    </header>
+    <main class=" max-w-[1280px] my-0 mx-auto">
+
+        <section class="rounded-lg m-10 bg-white">
+            <h2 class="bg-green-800 text-white rounded-t-lg text-2xl font-bold p-4 mb-5">Météo à <span id="villeNom">Rabat</span></h2>
+            <div class="grid md:grid-cols-3 px-4">
+                <article>
+                    <i class="fa-solid fa-wind"></i>
+                    <p class="font-bold">5<span> Km/h</span></p>
+                    <p>Vent</p>
+                </article>
+
+                <article>
+                    <i class="fa-solid fa-cloud-rain"></i>
+                    <p class="font-bold">10<span> mm</span></p>
+                    <p>Précipitations</p>
+                </article>
+
+                <article>
+                    <i class="fa-solid fa-location-dot"></i>
+                    <p class="font-bold">Rabat</p>
+                    <p>Ville</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="rounded-lg m-8 bg-white">
+
+            <h2 class="bg-green-900 text-white rounded-t-lg text-2xl font-bold p-4">Tableau de bord</h2>
+            <div class="grid md:grid-cols-3 gap-3 py-3 ">
+
+                <article class=" grid grid-cols-2 bg-green-200 rounded-2xl">
+                    <!-- <div class="bg-green-300 rounded-full w-15">
+                       
+                    </div> -->
+                    <i class="fa-solid fa-spa text-5xl text-green-700"></i>
+                    <div>
+                        <p class="text-2xl font-bold" id="référenceStock">12</p>
+                        <p>Références en stock</p>
+                    </div>
+                   
+                </article>
+                <article class=" grid grid-cols-2 bg-blue-200 rounded-2xl p-1">
+                    <!-- <div class="rounded-full bg-blue-300 w-15">
+                        
+                    </div> -->
+                    <i class="fa-solid fa-box-open text-5xl"></i>
+                    <div>
+                        <p class="text-2xl font-bold" id="unitéStock">248</p>
+                        <p>Unités en stock</p>
+                    </div>
+                    
+                </article>
+                <article class=" grid grid-cols-2 bg-orange-200 rounded-2xl">
+                    <!-- <div class="bg-orange-300 rounded-full w-15 p-2">
+                        
+                    </div> -->
+                    <i class="fa-solid fa-coins  text-yellow-600 text-5xl"></i>
+                    <div>
+                        <p class="text-2xl font-bold" id="valeurTotale">9820<samp> HD</samp></p>
+                        <p>Valeur totale</p>
+                    </div>
+                    
+                </article>
+            </div>
+        </section>
+
+        <section class="rounded-lg m-8 bg-white">
+            <h2 class="bg-green-900 text-white rounded-t-lg text-2xl font-bold p-4">Ajouter une plante</h2>
+            <div class="grid md:grid-cols-2 gap-5 p-5">
+                <div>
+                    <label for="plantName">nom de la plantec<samp class="text-red-600">*</samp></label><br>
+                    <input class="border w-full py-2 rounded-md"
+                    placeholder="   Ex : Menthe Verte"
+                    type="text" id="plantName">
+                </div>
+                <div>
+                    <label for="plantQuantité">Quantité<samp class="text-red-600">*</samp></label><br>
+                    <input class="border w-full py-2 rounded-md"
+                    placeholder="    Ex : 25"
+                    type="number" id="plantQuantité">
+                </div>
+                <div>
+                    <label for="plantCatégorie">Catégorie<samp class="text-red-600">*</samp></label><br>
+                   <select class="border w-full py-2 rounded-md"
+                   name="plantCatégorie" id="plantCatégorie">
+                    <option value="Aromatique">Aromatique</option>
+                   </select>
+                </div>
+                <div>
+                    <label for="plantPrix">Prix unitaire (DH)<samp class="text-red-600">*</samp></label><br>
+                    <input class="border w-full py-2 rounded-md"
+                    placeholder="   Ex : 120"
+                    type="number" id="plantPrix">
+                </div>
+                <div>
+                    <label for="expositionPlant">Exposition<samp class="text-red-600">*</samp></label><br>
+                    <select class="border w-full py-2 rounded-md"
+                     name="expositionPlant" id="expositionPlant">
+                        <option value="Plein soleil">Plein soleil</option>
+                    </select>
+                </div>
+                <dic>
+                    <button class=" rounded-md bg-green-700 text-white p-3 ml-5 mt-5 md:w-80 font-bold "><i class="fa-solid fa-leaf"></i> Ajouter la plante</button>
+                </div>
+            </div>
+            
+        </section>
+
+        <section class="rounded-lg mx-8 bg-white mb-10">
+            <div class="p-5">
+                <label class="font-bold"
+                for="chercherPlant">Rechercher une plante</label><br>
+                <input class="border w-full py-2 rounded-md"
+                placeholder="    Ex : Menthe Verte"
+                type="text" id="chercherPlant">
+            </div>
+            <div class="grid md:grid-cols-2 gap-5 px-5 pb-5">
+                <select class="border-2 border-green-700 w-full py-2 rounded-md"
+                name="filtreCatégorie" id="filtreCatégorie">
+                    <option value="">tous les plantes</option>
+                </select>
+                <!-- </div>
+                <div> -->
+                <select class=" border-2 border-green-700 w-full py-2 rounded-md"
+                 name="triParPrix" id="triParPrix">
+                    <option value="">tri</option>
+                </select>
+                
+            </div>
+        </section>
+        <section id="listPlantes" class="rounded-lg mx-8 mb-10 grid md:grid-cols-3">
+
+        </section>
+    </main>
+</body>
+<script>
+  lucide.createIcons();
+</script>
+<script src="js/script.js"></script>
+</html>
