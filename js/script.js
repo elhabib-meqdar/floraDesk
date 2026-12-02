@@ -21,6 +21,9 @@ const dialog = document.getElementById("dialog")
 const message = document.getElementById("message")
 const chercherPlant =document.getElementById("chercherPlant")
 const triParPrix = document.getElementById("triParPrix")
+const validationError =document.querySelectorAll(".validationError")
+const villeChercher =document.getElementById("villeChercher")
+const villeNom = document.getElementById("villeNom")
 
 
 let idPlantModifier = ""
@@ -31,7 +34,7 @@ async function gitData() {
     try {
         const data = await fetch("./plantes.json")
         const respones = await data.json()
-        console.log(respones);
+       
 
         respones.plants.forEach(plant => {
             tab.push(plant)
@@ -53,9 +56,15 @@ buttonAficherForm.addEventListener("click", () => {
 })
 
 butonAjouter.addEventListener("click", () => {
+    if(!validation()){
+        return
+        console.log("ffffff");
+        
+    }
     if (plantName.value != "" && plantQuantité.value != "" && plantCatégorie != "" &&
-        plantPrix.value != "" && plantExposition.value != "") {
+        plantPrix.value != "" && plantExposition.value != "" ){
 
+        
         if (idPlantModifier == "") {
             ajouterPlante()
 
@@ -98,6 +107,11 @@ filtreCatégorie.addEventListener("change",()=>{
 
 triParPrix.addEventListener("change",()=>{
     rechercheParNom()
+})
+
+villeChercher.addEventListener("input",()=>{
+    
+    // getville(villeChercher.value)
 })
 
 function calcule() {
@@ -218,7 +232,9 @@ function ajouterPlante() {
 }
 
 function supprimerPLante(id) {
-
+    if(!confirm("vous voulez suprimer cette plante")){
+        return
+    }
     tab = tab.filter((plante) => plante.id != id)
     message.textContent=(`une plante à étè supprime`)
     setTimeout(() => {
@@ -269,10 +285,10 @@ function rechercheParNom() {
 
     let res = tab.filter(plant => {
 
-        let nomCorrespond = plant.name.toLowerCase().includes(nom)
+        let nomCorrespond = plant.name.toLowerCase().includes(nom) || plant.scientificName.toLowerCase().includes(nom)
 
-        let catégoryCorrespond = plant.category === "" || plant.category.includes(catégorie)
-        console.log(nomCorrespond && catégoryCorrespond);
+        let catégoryCorrespond = plant.category === "" || plant.category === catégorie
+       
         
         return nomCorrespond && catégoryCorrespond
 
@@ -314,3 +330,164 @@ function tri(tab){
     })
     
 }
+
+
+
+function validation() {
+
+    const plantNameError = document.getElementById("plantNameError");
+    const nomScientificError = document.getElementById("nomScientificError");
+    const plantQuantitéError = document.getElementById("plantQuantitéError");
+    const plantPrixError = document.getElementById("plantPrixError");
+
+    let isValid = true;
+
+    
+    if (!/^[A-Za-zÀ-ÿ ]{3,}$/.test(plantName.value.trim())) {
+        plantNameError.textContent = "Veuillez saisir uniquement des lettres (au moins 3 caractères)";
+        isValid = false;
+    } else {
+        plantNameError.textContent = "";
+    }
+
+
+    if (!/^[A-Za-zÀ-ÿ ]{3,}$/.test(nomScientific.value.trim())) {
+        nomScientificError.textContent = "Veuillez saisir uniquement des lettres (au moins 3 caractères)";
+        isValid = false;
+    } else {
+        nomScientificError.textContent = "";
+    }
+
+   
+    if (!/^\d+$/.test(plantQuantité.value) || plantQuantité.value <= 0) {
+        plantQuantitéError.textContent = "Quantité invalide";
+        isValid = false;
+    } else {
+        plantQuantitéError.textContent = "";
+    }
+
+  
+    if (plantPrix.value === "" || plantPrix.value <= 0) {
+        plantPrixError.textContent = "Prix invalide";
+        isValid = false;
+    } else {
+        plantPrixError.textContent = "";
+    }
+
+    return isValid;
+}
+
+// function validation(){
+
+//     const plantNameError = document.getElementById("plantNameError")
+//     const nomScientificError = document.getElementById("nomScientificError")
+//     const plantQuantitéError = document.getElementById("plantQuantitéError")
+//     const plantPrixError = document.getElementById("plantPrixError")
+
+  
+//     let isValid = true;
+
+
+//     plantName.addEventListener("input",()=>{
+
+//         if(!/^[A-Za-zÀ-ÿ]{3,}$/.test(plantName.value)){
+//             plantNameError.textContent = "champ invalid"
+//             isValid = false
+//             console.log(isValid);
+            
+//         }else {
+//             plantNameError.textContent = ""
+            
+//         }
+        
+//     })
+
+//     nomScientific.addEventListener("input",()=>{
+//         if(!/^[A-Za-zÀ-ÿ]{3,}$/.test(nomScientific.value)){
+//             nomScientificError.textContent = "champ invalid"
+//             isValid = false
+//             console.log(isValid);
+//         }else {
+//             nomScientificError.textContent = ""
+           
+//         }
+//     })
+
+//     plantQuantité.addEventListener("input", ()=>{
+//         if ((!/^\d+$/.test(plantQuantité.value))){
+//             plantQuantitéError.textContent = "champ invalid"
+//             isValid = false
+//             console.log(isValid);
+//         }else{
+//             plantQuantitéError.textContent=""
+//         }
+        
+//     })
+    
+//     plantPrix.addEventListener("input",()=>{
+//         if(plantPrix.value <= 0){
+//             plantPrixError.textContent="champ invalid"
+//             isValid = false
+            
+//         }else{
+//             plantPrixError.textContent=""
+//             console.log(isValid);
+//         }
+//     })
+//     console.log(isValid);
+    
+//     return isValid    
+// }
+
+
+
+
+
+
+
+
+// async function getville(ville) {
+    
+//     const villeMetéo = document.getElementById("villeMetéo")
+//     const metéoVille = document.getElementById("metéoVille")
+//     const url =`https://customer-geocoding-api.open-meteo.com/v1/search?apikey=&name=${ville}&count=1&language=en&format=json`
+//     const response = await fetch(url);
+
+//     const data = await response.json();
+//     console.log(data);
+    
+  
+//     let latitude = data.results[0].latitude
+//     let longitude = data.results[0].longitude
+
+//     villeMetéo.textContent = data.results[0].name
+//     villeNom.textContent = data.results[0].name
+  
+
+//     getWeather(latitude,longitude)
+// }
+
+
+
+// async function getWeather(latitude,longitude) {
+
+//     const metéoVent = document.getElementById("metéoVent")
+//     const metéoPrécipitations =document.getElementById("metéoPrécipitations")
+//     const metéoTemperature =document.getElementById("metéoTemperature")
+  
+
+//     const url =`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,precipitation,wind_speed_10m,weather_code,rain&timezone=auto&forecast_days=1`
+
+//     const response = await fetch(url);
+
+//     const data = await response.json();
+
+     
+//     metéoVent.textContent=(`${data.current.wind_speed_10m} Km/h`)
+//     metéoPrécipitations.textContent = (`${data.current.precipitation} mm`)
+//     metéoTemperature.textContent = (`${data.current.temperature_2m} °C`)
+//     console.log(data);
+//     return data.hourly
+// }
+
+
