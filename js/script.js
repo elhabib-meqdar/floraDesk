@@ -23,19 +23,34 @@ const chercherPlant =document.getElementById("chercherPlant")
 const triParPrix = document.getElementById("triParPrix")
 const validationError =document.querySelectorAll(".validationError")
 const villeChercher =document.getElementById("villeChercher")
+const plantNameError = document.getElementById("plantNameError");
+const nomScientificError = document.getElementById("nomScientificError");
+const plantQuantitéError = document.getElementById("plantQuantitéError");
+const plantPrixError = document.getElementById("plantPrixError");
+const messageConseil = document.getElementById("messageConseil")
+const villeMetéo = document.getElementById("villeMetéo")
 const villeNom = document.getElementById("villeNom")
+const météoEreur = document.getElementById("météoEreur")
+const divMétéo = document.getElementById("divMétéo")
+const divMétéoErreur = document.getElementById("divMétéoErreur")
 
 
 let idPlantModifier = ""
 
-
+divMétéo.hidden=false
 
 async function gitData() {
+    message.textContent = "chargement ..."
     try {
         const data = await fetch("./plantes.json")
+        if(!data.ok){
+            throw new Error("impssible de charher les plantes");
+            
+        }
         const respones = await data.json()
+        message.textContent=""
        
-
+        
         respones.plants.forEach(plant => {
             tab.push(plant)
            
@@ -46,22 +61,28 @@ async function gitData() {
 
     } catch (error) {
         console.log(error);
+        message.textContent=("impssible de charher les plantes")
     }
 
 }
 gitData()
 
 buttonAficherForm.addEventListener("click", () => {
+    plantNameError.textContent=""
+    nomScientificError.textContent=""
+    plantPrixError.textContent=""
+    plantQuantitéError.textContent=""
     dialog.showModal()
 })
 
 butonAjouter.addEventListener("click", () => {
     if(!validation()){
         return
-        console.log("ffffff");
+        
         
     }
-    if (plantName.value != "" && plantQuantité.value != "" && plantCatégorie != "" &&
+
+    if (plantName.value != "" && plantQuantité.value != "" && plantCatégorie.value != "" &&
         plantPrix.value != "" && plantExposition.value != "" ){
 
         
@@ -82,10 +103,14 @@ butonAjouter.addEventListener("click", () => {
 
         dialog.close()
         affichage(tab)
+        idPlantModifier = ""
+        formulaire.textContent = "Ajouter une plante"
     }
 })
 
 annulerModification.addEventListener("click", () => {
+
+    
     plantName.value = ""
     nomScientific.value=""
     plantQuantité.value = ""
@@ -93,6 +118,9 @@ annulerModification.addEventListener("click", () => {
     plantPrix.value = ""
     plantWatering.value=""
     plantExposition.value = ""
+
+    idPlantModifier = ""
+    formulaire.textContent = "Ajouter une plante"
     dialog.close()
 
 })
@@ -111,7 +139,12 @@ triParPrix.addEventListener("change",()=>{
 
 villeChercher.addEventListener("input",()=>{
     
-    // getville(villeChercher.value)
+    getville(villeChercher.value)
+    if(villeChercher.value==""){
+        getville("Youssoufia")
+    }
+    console.log(villeChercher.value);
+    
 })
 
 function calcule() {
@@ -123,16 +156,23 @@ function calcule() {
 
     référenceStock.textContent = (nombrePlante)
     unitéStock.textContent = (nombreStock)
-    valeurTotale.textContent = (`${priceTotal} HD`)
+    valeurTotale.textContent = (`${priceTotal} DH`)
 
 }
 
 function affichage(tab) {
+    if(tab.length==0){
+        message.textContent =("aucune plante existe")
+    }else{
+        message.textContent =""
+    }
     listPlantes.replaceChildren()
+
     tab.forEach(plant => {
         createCarte(plant)
         
     })
+    calcule()
 }
 
 function createCarte(plant) {
@@ -148,7 +188,7 @@ function createCarte(plant) {
     const imagePlant = document.createElement("img")
     divImage.append(imagePlant)
     imagePlant.src = plant.image
-    imagePlant.classList.add('object-cover', 'rounded-t-lg')
+    imagePlant.classList.add('object-cover', 'rounded-t-lg','h-[250px]','w-full')
 
     const disponibilité = document.createElement("p")
     divImage.append(disponibilité)
@@ -188,12 +228,12 @@ function createCarte(plant) {
 
     const actions = document.createElement("div")
     plantinfo.append(actions)
-    actions.classList.add('grid', 'grid-cols-2', 'gap-5', 'mb-5')
+    actions.classList.add('grid', 'grid-cols-2', 'gap-5')
 
     const buttonModifier = document.createElement("button")
     actions.append(buttonModifier)
     buttonModifier.textContent = ("Modifier")
-    buttonModifier.classList.add('bg-green-700', 'p-3', 'rounded-md', 'text-white', 'font-bold')
+    buttonModifier.classList.add('bg-green-700','h-[40px]', 'rounded-md', 'text-white', 'font-bold')
 
     buttonModifier.addEventListener("click", () => {
         modifierPlante(plant.id)
@@ -203,7 +243,7 @@ function createCarte(plant) {
     const buttonSupprimer = document.createElement("button")
     actions.append(buttonSupprimer)
     buttonSupprimer.textContent = "Supprimer"
-    buttonSupprimer.classList.add('bg-red-600', 'p-3', 'rounded-md', 'text-white', 'font-bold')
+    buttonSupprimer.classList.add('bg-red-600', 'h-[40px]', 'rounded-md', 'text-white', 'font-bold')
     buttonSupprimer.addEventListener("click", () => {
         console.log(plant.id);
 
@@ -213,22 +253,42 @@ function createCarte(plant) {
 }
 
 function ajouterPlante() {
-    let plantID = 121
+    let plantID = Date.now()
     let plante = {
-        id: `plt${plantID}`,
+        id:plantID,
         name: plantName.value,
         scientificName:nomScientific.value,
         category: plantCatégorie.value,
         exposition: plantExposition.value,
         watering:plantWatering.value,
-        quantity: plantQuantité.value,
-        price: plantPrix.value,
-        image: ""
+        quantity:Number(plantQuantité.value),
+        price:Number(plantPrix.value),
+        image: ajouterImage()
     }
 
     tab.unshift(plante)
+    console.log(tab);
+    
 
+}
 
+function ajouterImage(){
+    if(plantCatégorie.value == "Aromatique"){
+        return "https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80"
+
+    }else if(plantCatégorie.value == "Plante d'intérieur"){
+        return "https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&w=600&q=80"
+
+    }else if(plantCatégorie.value == "Arbre fruitier"){
+        return "https://images.unsplash.com/photo-1598512752271-33f913a5af13?auto=format&fit=crop&w=600&q=80"
+
+    }else if(plantCatégorie.value =="Succulente"){
+        return "https://images.unsplash.com/photo-1509587584298-0f3b3a3a1797?auto=format&fit=crop&w=600&q=80"
+
+    }else {
+        return "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=600&q=80"
+    }
+    
 }
 
 function supprimerPLante(id) {
@@ -258,7 +318,10 @@ function modifierPlante(id) {
 
     butonAjouter.textContent = "enregistrer"
     formulaire.textContent = "modifier une plante"
-  
+    plantNameError.textContent=""
+    nomScientificError.textContent=""
+    plantPrixError.textContent=""
+    plantQuantitéError.textContent=""
 }
 
 function enregistrerModification(id) {
@@ -266,9 +329,9 @@ function enregistrerModification(id) {
 
     plante.name = plantName.value
     plante.scientificName = nomScientific.value
-    plante.quantity = plantQuantité.value
+    plante.quantity = Number(plantQuantité.value)
     plante.category = plantCatégorie.value
-    plante.price = plantPrix.value
+    plante.price = Number(plantPrix.value)
     plante.watering = plantWatering.value
     plante.exposition = plantExposition.value
 
@@ -287,7 +350,7 @@ function rechercheParNom() {
 
         let nomCorrespond = plant.name.toLowerCase().includes(nom) || plant.scientificName.toLowerCase().includes(nom)
 
-        let catégoryCorrespond = plant.category === "" || plant.category === catégorie
+        let catégoryCorrespond = catégorie === "" || plant.category === catégorie
        
         
         return nomCorrespond && catégoryCorrespond
@@ -312,7 +375,7 @@ function tri(tab){
             if (nomA<nomB)return 1
             if(nomA>nomB)return -1
             return 0
-        }else if(triParPrix.value=="prix croissant "){ 
+        }else if(triParPrix.value=="prix croissant"){ 
             let nomA=a.price
             let nomB=b.price
             return nomA-nomB
@@ -331,14 +394,9 @@ function tri(tab){
     
 }
 
-
-
 function validation() {
 
-    const plantNameError = document.getElementById("plantNameError");
-    const nomScientificError = document.getElementById("nomScientificError");
-    const plantQuantitéError = document.getElementById("plantQuantitéError");
-    const plantPrixError = document.getElementById("plantPrixError");
+    
 
     let isValid = true;
 
@@ -377,117 +435,99 @@ function validation() {
     return isValid;
 }
 
-// function validation(){
+async function getville(ville) {
+   
+    
+    const url =`https://customer-geocoding-api.open-meteo.com/v1/search?apikey=&name=${ville}&count=1&language=en&format=json`
+   try {
+        const response = await fetch(url);
 
-//     const plantNameError = document.getElementById("plantNameError")
-//     const nomScientificError = document.getElementById("nomScientificError")
-//     const plantQuantitéError = document.getElementById("plantQuantitéError")
-//     const plantPrixError = document.getElementById("plantPrixError")
+        const data = await response.json();
+        if(!response.ok){
+            throw new Error("erreur lors de la recherche de la ville");
+            
+        }
+        if(data.results.length==0){
+            throw new Error("ville introuvable");
+            
+        }
+        if(data.results[0]){
+            console.log(data.results[0].name);
+            villeNom.textContent=(data.results[0].name);
+            villeMetéo.textContent=(data.results[0].name);
 
+            let latitude = data.results[0].latitude
+            let longitude = data.results[0].longitude
+            getWeather(latitude,longitude)
+
+        } 
+    } catch (error) {
+        météoEreur.textContent=("erreur lors de la recherche de la ville")
+        divMétéoErreur.hidden=false
+        divMétéo.hidden =true
+    }
+    
   
-//     let isValid = true;
 
+    
+}
 
-//     plantName.addEventListener("input",()=>{
+async function getWeather(latitude,longitude) {
 
-//         if(!/^[A-Za-zÀ-ÿ]{3,}$/.test(plantName.value)){
-//             plantNameError.textContent = "champ invalid"
-//             isValid = false
-//             console.log(isValid);
+    const chargementMétéo =document.getElementById("chargementMétéo")
+    const metéoVent = document.getElementById("metéoVent")
+    const metéoPrécipitations =document.getElementById("metéoPrécipitations")
+    const metéoTemperature =document.getElementById("metéoTemperature")
+    const url =`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,precipitation,wind_speed_10m,weather_code,rain&timezone=auto&forecast_days=1`
+    
+        chargementMétéo.textContent="Chargement..."
+    try {
             
-//         }else {
-//             plantNameError.textContent = ""
+        const response = await fetch(url);
+        if(!response.ok){
+            throw new Error("impossible de récupérer les information de la météo");
             
-//         }
+        }
+        const data = await response.json();
+
         
-//     })
 
-//     nomScientific.addEventListener("input",()=>{
-//         if(!/^[A-Za-zÀ-ÿ]{3,}$/.test(nomScientific.value)){
-//             nomScientificError.textContent = "champ invalid"
-//             isValid = false
-//             console.log(isValid);
-//         }else {
-//             nomScientificError.textContent = ""
-           
-//         }
-//     })
-
-//     plantQuantité.addEventListener("input", ()=>{
-//         if ((!/^\d+$/.test(plantQuantité.value))){
-//             plantQuantitéError.textContent = "champ invalid"
-//             isValid = false
-//             console.log(isValid);
-//         }else{
-//             plantQuantitéError.textContent=""
-//         }
+        chargementMétéo.textContent=""
+        metéoVent.textContent=(`${data.current.wind_speed_10m} Km/h`)
+        metéoPrécipitations.textContent = (`${data.current.precipitation} mm`)
+        metéoTemperature.textContent = (`${data.current.temperature_2m}°C`)
         
-//     })
+        afficherConseil(data.current.temperature_2m,data.current.precipitation,data.current.weather_code)
+
+    } catch (error) {
+        météoEreur.textContent=("impossible de récupérer les information de la météo")
+        divMétéoErreur.hidden=false
+        divMétéo.hidden =true
+    }finally{
+        chargementMétéo.textContent=""
+    }
     
-//     plantPrix.addEventListener("input",()=>{
-//         if(plantPrix.value <= 0){
-//             plantPrixError.textContent="champ invalid"
-//             isValid = false
-            
-//         }else{
-//             plantPrixError.textContent=""
-//             console.log(isValid);
-//         }
-//     })
-//     console.log(isValid);
+}
+
+function afficherConseil(temperature, precipitation, weatherCode) {
     
-//     return isValid    
-// }
 
+    if (precipitation > 0 || weatherCode >= 50 && weatherCode <= 80) {
+        messageConseil.textContent = "Pluie détectée : réduisez ou suspendez l'arrosage extérieur.";
+    }
+    else if (temperature >= 30) {
+        messageConseil.textContent = "Forte chaleur : augmentez la surveillance de l'humidité du sol.";
+    }
+    else if (temperature <= 5) {
+        messageConseil.textContent = "Température basse : réduisez l'arrosage et protégez les plantes sensibles.";
+    }
+    else {
+        messageConseil.textContent = "Conditions normales : maintenez un arrosage régulier selon les besoins des plantes.";
+    }
 
-
-
-
-
-
-
-// async function getville(ville) {
     
-//     const villeMetéo = document.getElementById("villeMetéo")
-//     const metéoVille = document.getElementById("metéoVille")
-//     const url =`https://customer-geocoding-api.open-meteo.com/v1/search?apikey=&name=${ville}&count=1&language=en&format=json`
-//     const response = await fetch(url);
+}
 
-//     const data = await response.json();
-//     console.log(data);
-    
-  
-//     let latitude = data.results[0].latitude
-//     let longitude = data.results[0].longitude
-
-//     villeMetéo.textContent = data.results[0].name
-//     villeNom.textContent = data.results[0].name
-  
-
-//     getWeather(latitude,longitude)
-// }
-
-
-
-// async function getWeather(latitude,longitude) {
-
-//     const metéoVent = document.getElementById("metéoVent")
-//     const metéoPrécipitations =document.getElementById("metéoPrécipitations")
-//     const metéoTemperature =document.getElementById("metéoTemperature")
-  
-
-//     const url =`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,precipitation,wind_speed_10m,weather_code,rain&timezone=auto&forecast_days=1`
-
-//     const response = await fetch(url);
-
-//     const data = await response.json();
-
-     
-//     metéoVent.textContent=(`${data.current.wind_speed_10m} Km/h`)
-//     metéoPrécipitations.textContent = (`${data.current.precipitation} mm`)
-//     metéoTemperature.textContent = (`${data.current.temperature_2m} °C`)
-//     console.log(data);
-//     return data.hourly
-// }
-
-
+if(villeChercher.value==""){
+        getville("Youssoufia")
+    }

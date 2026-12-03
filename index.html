@@ -10,14 +10,14 @@
 </head>
 <body class=" bg-gray-100">
     <header class="bg-green-400">
-    <div class=" flex justify-between px-8 pb-3 max-w-[1280px] my-0 mx-auto">
+    <div class=" flex justify-between px-1 md:px-8 pb-3 max-w-[1280px] my-0 mx-auto">
         <div class="flex items-center gap-3 ">
-            <i class="fa-solid fa-seedling text-5xl text-green-800"></i>
+            <i class="fa-solid fa-seedling text-3xl md:text-5xl text-green-800"></i>
             <div>
-                <p class="text-4xl text-green-900 font-bold">
-                    Flora<spam class="text-green-8.00">Desk</spam>
+                <p class="text-2xl md:text-4xl text-green-900 font-bold">
+                    Flora<spam class="text-green-800">Desk</spam>
                 </p>
-                <p class="font-semibold">Pépnière Digitale</p>
+                <p class="font-semibold text-sm ">Pépnière Digitale</p>
             </div>
             
         </div>
@@ -30,59 +30,69 @@
     </header>
     <main class=" max-w-[1280px] my-0 mx-auto">
 
-        <section class="rounded-lg m-10 bg-white">
-            <div class="grid md:grid-cols-2 bg-green-800 text-white rounded-t-lg items-center  ">
+        <section class="bg-gradient-to-br from-[#02779b] via-[#318A9A] to-[#599da3] rounded-lg m-10 bg-white">
+            <div class="grid md:grid-cols-2  text-white rounded-t-lg items-center  ">
                 <h2 class=" text-2xl font-bold p-4 mb-3">Météo à <span id="villeNom"></span></h2>
                 <div class="mx-3 mb-5">
                     <input type="text" id="villeChercher" class="border  w-full py-2 rounded-md bg-white  text-black"
                     placeholder="    Ex : Rabat">
-                    <!-- <select name="villeChercher" id="villeChercher"></select> -->
+                   
                 </div>
             </div>
-            
-            <div class="grid md:grid-cols-3 px-4">
+           
+            <div class=" p-5 text-white shadow-lg  px-4">
+                <div id="divMétéoErreur" hidden>
+                    <i class="fa-solid fa-triangle-exclamation text-red-600 "></i>
+                    <p id="météoEreur"></p>
+                </div>
+                <p id="chargementMétéo" class="font-bold text-lg"></p>
+                <div id="divMétéo" class="grid grid-cols-2 mb-5" hidden>
+                    <article>
+                    
+                        <p id="metéoTemperature" class="text-4xl md:text-7xl font-bold"></p>
+                        
+                    </article>
+                    <div class="flex justify-end">
+                        <i class="fa-solid fa-cloud-sun text-4xl items-start"></i>
+                    </div>
+                </div>
+                <div class="grid md:grid-cols-2 gap-5">
+                    <div class="grid grid-cols-2 w-60">
+                        <article class=" w-20">
+                            <p><i class="fa-solid fa-wind"></i> Vent</p>
+                            <p id="metéoVent" class="font-bold"></p>
+                            
+                        </article>
 
-                <article>
-                    <i class="fa-solid fa-temperature-three-quarters"></i>
-                    <p id="metéoTemperature" class="font-bold"></p>
-                    <p>Temperature</p>
-                </article>
-
-                <article>
-                    <i class="fa-solid fa-wind"></i>
-                    <p id="metéoVent" class="font-bold"></p>
-                    <p>Vent</p>
-                </article>
-
-                <article>
-                    <i class="fa-solid fa-cloud-rain"></i>
-                    <p id="metéoPrécipitations" class="font-bold"></p>
-                    <p>Précipitations</p>
-                </article>
-
+                        <article>
+                            <p><i class="fa-solid fa-cloud-rain"></i> Précipitations</p>
+                            <p id="metéoPrécipitations" class="font-bold"></p>
+                            
+                        </article>
+                    </div>
+                    <div>
+                        <p id="messageConseil" class=" text-md md:text-xl font-semibold"></p>
+                    </div>
+                </div>
             </div>
         </section>
 
         <section class="rounded-lg m-8 mb-10 bg-white">
 
             <h2 class="bg-green-900 text-white rounded-t-lg text-2xl font-bold p-4">Tableau de bord</h2>
-            <div class="grid md:grid-cols-3 gap-3 py-3 ">
+            <div class="grid md:grid-cols-3 gap-3 py-3 mx-1">
 
-                <article class=" grid grid-cols-2 bg-green-200 rounded-2xl">
-                    <!-- <div class="bg-green-300 rounded-full w-15">
-                       
-                    </div> -->
-                    <i class="fa-solid fa-spa text-5xl text-green-700"></i>
-                    <div>
+                <article class=" grid grid-cols-[1fr_2fr] bg-green-200 rounded-2xl">
+                   
+                    <i class="fa-solid fa-spa text-5xl text-green-700 "></i>
+                    <div class="w-full">
                         <p class="text-2xl font-bold" id="référenceStock"></p>
                         <p>Références en stock</p>
                     </div>
                    
                 </article>
-                <article class=" grid grid-cols-2 bg-blue-200 rounded-2xl p-1">
-                    <!-- <div class="rounded-full bg-blue-300 w-15">
-                        
-                    </div> -->
+                <article class=" grid grid-cols-[1fr_2fr] bg-blue-200 rounded-2xl p-1">
+                
                     <i class="fa-solid fa-box-open text-5xl"></i>
                     <div>
                         <p class="text-2xl font-bold" id="unitéStock"></p>
@@ -90,13 +100,11 @@
                     </div>
                     
                 </article>
-                <article class=" grid grid-cols-2 bg-orange-200 rounded-2xl">
-                    <!-- <div class="bg-orange-300 rounded-full w-15 p-2">
-                        
-                    </div> -->
+                <article class=" grid grid-cols-[1fr_2fr] bg-orange-200 rounded-2xl">
+                   
                     <i class="fa-solid fa-coins  text-yellow-600 text-5xl"></i>
                     <div>
-                        <p class="text-2xl font-bold" id="valeurTotale">9820<samp> HD</samp></p>
+                        <p class="text-2xl font-bold" id="valeurTotale"></p>
                         <p>Valeur totale</p>
                     </div>
                     
@@ -199,7 +207,7 @@
                     <option value="">Tri</option>
                     <option value="A-Z">A-Z</option>
                     <option value="Z-A">Z-A</option>
-                    <option value="prix croissant ">Prix croissant </option>
+                    <option value="prix croissant">Prix croissant </option>
                     <option value="prix décroissant">Prix décroissant</option>
                     <option value="quantité croissant">quantité croissant</option>
                     <option value="quantité décroissant">quantité décroissant</option>
@@ -209,7 +217,7 @@
         </section>
         <section  class="mx-8  ">
             <p id="message" class="text-green-700 font-bold"></p>
-            <div id="listPlantes" class="mt-5 grid md:grid-cols-3 gap-5">
+            <div id="listPlantes" class="mt-5 grid md:grid-cols-3 lg:grid-cols-4 gap-5">
 
             </div>
         </section>
