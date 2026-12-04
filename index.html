@@ -12,17 +12,19 @@
     <header class="bg-green-400">
     <div class=" flex justify-between px-1 md:px-8 pb-3 max-w-[1280px] my-0 mx-auto">
         <div class="flex items-center gap-3 ">
-            <i class="fa-solid fa-seedling text-3xl md:text-5xl text-green-800"></i>
+            <i class="fa-solid fa-seedling fa-flip text-3xl md:text-5xl text-green-800"></i>
+
             <div>
                 <p class="text-2xl md:text-4xl text-green-900 font-bold">
-                    Flora<spam class="text-green-800">Desk</spam>
+                    Flora<span class="text-green-800">Desk</span>
                 </p>
                 <p class="font-semibold text-sm ">Pépnière Digitale</p>
             </div>
             
         </div>
-        <div class="">
-            <p id="villeMetéo" class="font-bold text-lg text-gray-700"></p>
+        <div class="grid md:grid-cols-2">
+            <p id="météoPays" class="font-semibold text-sm md:text-lg text-gray-700"></p>
+            <p id="villeMetéo" class="font-semibold text-sm md:text-lg text-gray-700"></p>
             
             
         </div>
@@ -30,8 +32,8 @@
     </header>
     <main class=" max-w-[1280px] my-0 mx-auto">
 
-        <section class="bg-gradient-to-br from-[#02779b] via-[#318A9A] to-[#599da3] rounded-lg m-10 bg-white">
-            <div class="grid md:grid-cols-2  text-white rounded-t-lg items-center  ">
+        <section class="bg-gradient-to-br from-[#02779b] via-[#318A9A] to-[#599da3] rounded-lg m-4 md:m-10 bg-white">
+            <div class="grid md:grid-cols-2  text-white rounded-lg items-center  ">
                 <h2 class=" text-2xl font-bold p-4 mb-3">Météo à <span id="villeNom"></span></h2>
                 <div class="mx-3 mb-5">
                     <input type="text" id="villeChercher" class="border  w-full py-2 rounded-md bg-white  text-black"
@@ -41,51 +43,54 @@
             </div>
            
             <div class=" p-5 text-white shadow-lg  px-4">
-                <div id="divMétéoErreur" hidden>
-                    <i class="fa-solid fa-triangle-exclamation text-red-600 "></i>
-                    <p id="météoEreur"></p>
+                <div id="divMétéoErreur" class="flex justify-center" hidden>
+                    <i class="fa-solid fa-triangle-exclamation fa-beat-fade text-red-600 text-8xl"></i>
+                   
+                    <p id="météoEreur" class="font-bold text-3xl"></p>
                 </div>
-                <p id="chargementMétéo" class="font-bold text-lg"></p>
-                <div id="divMétéo" class="grid grid-cols-2 mb-5" hidden>
-                    <article>
-                    
-                        <p id="metéoTemperature" class="text-4xl md:text-7xl font-bold"></p>
-                        
-                    </article>
-                    <div class="flex justify-end">
-                        <i class="fa-solid fa-cloud-sun text-4xl items-start"></i>
-                    </div>
-                </div>
-                <div class="grid md:grid-cols-2 gap-5">
-                    <div class="grid grid-cols-2 w-60">
-                        <article class=" w-20">
-                            <p><i class="fa-solid fa-wind"></i> Vent</p>
-                            <p id="metéoVent" class="font-bold"></p>
-                            
-                        </article>
-
+                <p id="chargementMétéo" class="font-bold text-lg" ></p>
+                <div id="divMétéo" hidden>
+                    <div class="grid grid-cols-2 mb-5" >
                         <article>
-                            <p><i class="fa-solid fa-cloud-rain"></i> Précipitations</p>
-                            <p id="metéoPrécipitations" class="font-bold"></p>
+                        
+                            <p id="metéoTemperature" class="text-4xl md:text-7xl font-bold"></p>
                             
                         </article>
+                        <div class="flex justify-end">
+                            <i class="fa-solid fa-cloud-sun text-4xl items-start"></i>
+                        </div>
                     </div>
-                    <div>
-                        <p id="messageConseil" class=" text-md md:text-xl font-semibold"></p>
+                    <div class="grid md:grid-cols-2 gap-5">
+                        <div class="grid grid-cols-2 w-60">
+                            <article class=" w-20">
+                                <p><i class="fa-solid fa-wind"></i> Vent</p>
+                                <p id="metéoVent" class="font-bold"></p>
+                                
+                            </article>
+
+                            <article>
+                                <p><i class="fa-solid fa-cloud-rain"></i> Précipitations</p>
+                                <p id="metéoPrécipitations" class="font-bold"></p>
+                                
+                            </article>
+                        </div>
+                        <div>
+                            <p id="messageConseil" class=" text-md md:text-xl font-semibold"></p>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section class="rounded-lg m-8 mb-10 bg-white">
+        <section class="bg-green-900 text-white rounded-lg m-4 md:m-10 mb-10 ">
 
-            <h2 class="bg-green-900 text-white rounded-t-lg text-2xl font-bold p-4">Tableau de bord</h2>
-            <div class="grid md:grid-cols-3 gap-3 py-3 mx-1">
+            <h2 class=" text-2xl font-bold p-4">Tableau de bord</h2>
+            <div class="grid md:grid-cols-2 gap-8 md:gap-10 lg:grid-cols-4 py-3 mx-4">
 
-                <article class=" grid grid-cols-[1fr_2fr] bg-green-200 rounded-2xl">
+                <article class=" grid grid-cols-[1fr_2fr] bg-green-200 rounded-2xl p-1">
                    
                     <i class="fa-solid fa-spa text-5xl text-green-700 "></i>
-                    <div class="w-full">
+                    <div class="w-full text-green-900">
                         <p class="text-2xl font-bold" id="référenceStock"></p>
                         <p>Références en stock</p>
                     </div>
@@ -93,59 +98,82 @@
                 </article>
                 <article class=" grid grid-cols-[1fr_2fr] bg-blue-200 rounded-2xl p-1">
                 
-                    <i class="fa-solid fa-box-open text-5xl"></i>
-                    <div>
+                    <i class="fa-solid fa-box-open text-5xl text-blue-700"></i>
+                    <div class="text-blue-900">
                         <p class="text-2xl font-bold" id="unitéStock"></p>
                         <p>Unités en stock</p>
                     </div>
                     
                 </article>
-                <article class=" grid grid-cols-[1fr_2fr] bg-orange-200 rounded-2xl">
+                <article class=" grid grid-cols-[1fr_2fr] bg-orange-200 rounded-2xl p-1">
                    
                     <i class="fa-solid fa-coins  text-yellow-600 text-5xl"></i>
-                    <div>
+                    <div class="text-yellow-900">
                         <p class="text-2xl font-bold" id="valeurTotale"></p>
                         <p>Valeur totale</p>
                     </div>
                     
                 </article>
+
+                <article class="grid grid-cols-[1fr_2fr] bg-red-200 rounded-2xl p-1">
+                    <i class="fa-solid fa-triangle-exclamation text-5xl text-red-700"></i>
+                    <div class=" text-red-900">
+                        <p class="font-bold text-2xl" id="plantesRupture"></p>
+                        <p>Plantes en rupture de stock</p>
+                    </div>
+                </article>
             </div>
         </section>
 
-        <section >
-            <button id="buttonAficherForm" class=" mb-10  rounded-md bg-green-700 text-white p-3 ml-10 mt-5  font-bold ">Ajouter une plante</button>
+        <section class="m-4 md:m-10">
+           
             <dialog id="dialog" class=" rounded-t-lg shadow-lg fixed inset-0 m-auto backdrop:bg-black/30 backdrop:backdrop-blur-sm">
                 <h2 id="formulaire" class="bg-green-900 text-white rounded-t-lg text-2xl font-bold p-4">Ajouter une plante</h2>
                 <div class="grid md:grid-cols-2 gap-5 p-5">
                     <div>
-                        <label for="plantName">nom de la plante<samp class="text-red-600">*</samp></label><br>
+                        <label for="plantName"
+                        aria-label="nom de la plante "
+                        aria-invalid=""
+                        aria-describedby="plantNameError"
+                        >nom de la plante<span class="text-red-600">*</span></label><br>
                         <input class="border w-full py-2 rounded-md"
                         placeholder="   Ex : Menthe Verte"
                         type="text" id="plantName">
                         <small id="plantNameError" class="validationError  text-red-500 font-semibold"></small>
                     </div>
                     <div>
-                        <label for="nomScientific">Le nom scientific<samp class="text-red-600">*</samp></label><br>
+                        <label for="nomScientific"
+                        aria-label="nom Scientific de la plante"
+                        aria-describedby="nomScientificError"
+                        >Le nom scientific</label><br>
                         <input class="border w-full py-2 rounded-md"
                         placeholder="   EX : Mentha spicata" type="text" id="nomScientific">
                         <small id="nomScientificError" class="validationError  text-red-500 font-semibold"></small>
                     </div>
                     <div>
-                        <label for="plantQuantité">Quantité<samp class="text-red-600">*</samp></label><br>
+                        <label for="plantQuantité"
+                        aria-label="quantité de la plant"
+                        aria-describedby="plantQuantitéError"
+                        >Quantité<span class="text-red-600">*</span></label><br>
                         <input class="border w-full py-2 rounded-md"
                         placeholder="    Ex : 25"
                         type="number" id="plantQuantité">
                         <small id="plantQuantitéError" class="validationError  text-red-500 font-semibold"></small>
                     </div>
                     <div>
-                        <label for="plantPrix">Prix unitaire (DH)<samp class="text-red-600">*</samp></label><br>
+                        <label for="plantPrix"
+                        aria-label="price de la plante"
+                        aria-describedby="plantPrixError"
+                        >Prix unitaire (DH)<span class="text-red-600">*</span></label><br>
                         <input class="border w-full py-2 rounded-md"
                         placeholder="   Ex : 120"
                         type="number" id="plantPrix">
                         <small id="plantPrixError" class="validationError  text-red-500 font-semibold"></small>
                     </div>
                     <div>
-                        <label for="plantCatégorie">Catégorie<samp class="text-red-600">*</samp></label><br>
+                        <label for="plantCatégorie"
+                        aria-label="catégorie de la plante"
+                        >Catégorie<span class="text-red-600">*</span></label><br>
                     <select class="border w-full py-2 rounded-md"
                     name="plantCatégorie" id="plantCatégorie">
                         <option value="Aromatique">Aromatique</option>
@@ -156,7 +184,9 @@
                     </select>
                     </div>
                     <div>
-                        <label for="expositionPlant">Exposition<samp class="text-red-600">*</samp></label><br>
+                        <label for="expositionPlant"
+                        aria-label="exposition de la plante"
+                        >Exposition<span class="text-red-600">*</span></label><br>
                         <select class="border w-full py-2 rounded-md"
                         name="expositionPlant" id="expositionPlant">
                             <option value="Plein soleil">Plein soleil</option>
@@ -167,7 +197,9 @@
                         </select>
                     </div>
                     <div>
-                        <label for="plantWatering">Watering<samp class="text-red-600">*</samp></label><br>
+                        <label for="plantWatering"
+                        aria-label="watering de la plante"
+                        >Watering<span class="text-red-600">*</span></label><br>
                         <select class="border w-full py-2 rounded-md"
                         name="plantWatering" id="plantWatering">
                             <option value="Fréquent">Fréquent</option>
@@ -186,6 +218,7 @@
         <section class="rounded-lg mx-8 bg-white mb-10">
             <div class="p-5">
                 <label class="font-bold"
+                aria-label="rechercher une plant par leur nom ou nom scientific"
                 for="chercherPlant">Rechercher une plante</label><br>
                 <input class="border w-full py-2 rounded-md"
                 placeholder="    Ex : Menthe Verte"
@@ -194,7 +227,7 @@
             <div class="grid md:grid-cols-2 gap-5 px-5 pb-5">
                 <select class="border-2 border-green-700 w-full py-2 rounded-md"
                 name="filtreCatégorie" id="filtreCatégorie">
-                    <option value="">tous les plantes</option>
+                    <option value="">toutes les plantes</option>
                     <option value="Aromatique">Aromatique</option>
                     <option value="Plante d'intérieur">Plante d'intérieur</option>
                     <option value="Arbre fruitier">Arbre fruitier</option>
@@ -214,7 +247,12 @@
                 </select>
                 
             </div>
+            <div class="ml-4 md:ml-10">
+                <button id="buttonAficherForm" class=" mb-10  rounded-md bg-green-700 text-white p-3  font-bold ">Ajouter une plante</button>
+                <button id="buttonRéinitialiser" class=" mb-10  rounded-md bg-green-700 text-white p-3 font-bold ">↻ Réinitialiser</button>
+            </div>
         </section>
+
         <section  class="mx-8  ">
             <p id="message" class="text-green-700 font-bold"></p>
             <div id="listPlantes" class="mt-5 grid md:grid-cols-3 lg:grid-cols-4 gap-5">
@@ -222,7 +260,28 @@
             </div>
         </section>
         
-    </main>
+    </main >
+    <footer class="bg-green-950">
+        
+        <div class=" max-w-[1280px] my-0 mx-auto">
+            
+            <div class="flex justify-between py-3 md:mx-10 pb-8">
+                <div>
+                    <p class="text-2xl md:text-4xl text-green-500 font-bold"><i class="fa-solid fa-seedling text-green-600 text-3xl"></i>
+                    Flora<span class="text-green-800">Desk</span>
+                </p>
+                </div>
+                <p class="font-semibold text-sm text-white py-3">Pépnière Digitale</p>
+            </div>
+            <hr class="text-gray-500 mx-20 pb-8">
+            <div class="text-white text-sm md:text-xl mx-10 pb-10">
+                <h3 class="font-semibold text-2xl pb-3">Nos services</h3>
+                <p>Gestion des plantes</p>
+                <p>Suivi du stock</p>
+                <p>conseils d'arrosage</p>
+            </div>
+        </div>
+    </footer>
 </body>
 
 <script src="js/script.js"></script>

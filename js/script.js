@@ -28,19 +28,31 @@ const nomScientificError = document.getElementById("nomScientificError");
 const plantQuantitéError = document.getElementById("plantQuantitéError");
 const plantPrixError = document.getElementById("plantPrixError");
 const messageConseil = document.getElementById("messageConseil")
+const météoPays = document.getElementById("météoPays")
 const villeMetéo = document.getElementById("villeMetéo")
 const villeNom = document.getElementById("villeNom")
 const météoEreur = document.getElementById("météoEreur")
 const divMétéo = document.getElementById("divMétéo")
 const divMétéoErreur = document.getElementById("divMétéoErreur")
+const buttonRéinitialiser = document.getElementById("buttonRéinitialiser")
+const plantesRupture = document.getElementById("plantesRupture")
 
+
+let valueValide= true
 
 let idPlantModifier = ""
 
-divMétéo.hidden=false
+
+buttonRéinitialiser.addEventListener("click",()=>{
+    chercherPlant.value=""
+    filtreCatégorie.value=""
+    triParPrix.value=""
+    affichage(tab)
+})
 
 async function gitData() {
     message.textContent = "chargement ..."
+    
     try {
         const data = await fetch("./plantes.json")
         if(!data.ok){
@@ -61,7 +73,7 @@ async function gitData() {
 
     } catch (error) {
         console.log(error);
-        message.textContent=("impssible de charher les plantes")
+        message.textContent=("impssible de charger les plantes")
     }
 
 }
@@ -76,35 +88,36 @@ buttonAficherForm.addEventListener("click", () => {
 })
 
 butonAjouter.addEventListener("click", () => {
-    if(!validation()){
+    champValide()
+    if(!valueValide){
+       
         return
-        
-        
-    }
+    }else{ 
+        if (plantName.value != "" && plantQuantité.value != "" && plantCatégorie.value != "" &&
+            plantPrix.value != "" && plantExposition.value != "" ){
 
-    if (plantName.value != "" && plantQuantité.value != "" && plantCatégorie.value != "" &&
-        plantPrix.value != "" && plantExposition.value != "" ){
+            
+            if (idPlantModifier == "") {
+                ajouterPlante()
 
-        
-        if (idPlantModifier == "") {
-            ajouterPlante()
+            } else {
+                enregistrerModification(idPlantModifier)
+            }
 
-        } else {
-            enregistrerModification(idPlantModifier)
+            plantName.value = ""
+            nomScientific.value= ""
+            plantQuantité.value = ""
+            plantCatégorie.value = ""
+            plantPrix.value = ""
+            plantWatering.value =""
+            plantExposition.value = ""
+
+            dialog.close()
+            rechercheEtFiltrage()
+           
+            idPlantModifier = ""
+            formulaire.textContent = "Ajouter une plante"
         }
-
-        plantName.value = ""
-        nomScientific.value= ""
-        plantQuantité.value = ""
-        plantCatégorie.value = ""
-        plantPrix.value = ""
-        plantWatering.value =""
-        plantExposition.value = ""
-
-        dialog.close()
-        affichage(tab)
-        idPlantModifier = ""
-        formulaire.textContent = "Ajouter une plante"
     }
 })
 
@@ -126,15 +139,15 @@ annulerModification.addEventListener("click", () => {
 })
 
 chercherPlant.addEventListener("input", ()=>{
-    rechercheParNom()
+    rechercheEtFiltrage(tab)
 })
 
 filtreCatégorie.addEventListener("change",()=>{
-    rechercheParNom()
+    rechercheEtFiltrage(tab)
 })
 
 triParPrix.addEventListener("change",()=>{
-    rechercheParNom()
+    rechercheEtFiltrage(tab)
 })
 
 villeChercher.addEventListener("input",()=>{
@@ -147,9 +160,61 @@ villeChercher.addEventListener("input",()=>{
     
 })
 
+plantPrix.addEventListener("input",()=>{
+    if (plantPrix.value === "" || plantPrix.value <= 0) {
+        plantPrixError.textContent = "Prix invalide";
+        valueValide = false;
+    } else {
+        plantPrixError.textContent = "";
+        
+    }
+})
+
+plantName.addEventListener("input", ()=>{
+    if (!/^[A-Za-zÀ-ÿ ]{3,}$/.test(plantName.value.trim())) {
+        plantNameError.textContent = "Veuillez saisir uniquement des lettres (au moins 3 caractères)";
+        valueValide = false;
+       
+    } else {
+        plantNameError.textContent = "";
+        
+    }
+})
+
+nomScientific.addEventListener("input",()=>{
+    if (!/^[A-Za-zÀ-ÿ ]{3,}$/.test(nomScientific.value.trim())) {
+        nomScientificError.textContent = "Veuillez saisir uniquement des lettres (au moins 3 caractères)";
+        valueValide = false;
+    } else {
+        nomScientificError.textContent = "";
+        
+    }
+})
+
+plantQuantité.addEventListener("input",()=>{
+    if (!/^\d+$/.test(plantQuantité.value) || plantQuantité.value <= 0) {
+        plantQuantitéError.textContent = "Quantité invalide";
+        valueValide = false;
+    } else {
+        plantQuantitéError.textContent = "";
+       
+    }
+})
+
+function champValide(){
+if(plantQuantitéError.textContent == "" && nomScientificError.textContent == "" && 
+plantNameError.textContent == "" && plantPrixError.textContent == ""){
+    valueValide = true
+}
+    
+}
+
 function calcule() {
 
-    nombrePlante = tab.length
+    
+    let référence=tab.filter((plant) => plant.quantity>0)
+    nombrePlante = référence.length
+    plantesRupture.textContent=(tab.length)-(référence.length)
     const nombreStock = tab.reduce((somme, plante) => somme + plante.quantity, 0)
     const priceTotal = tab.reduce((somme, plante) => somme + (plante.quantity * plante.price), 0)
    
@@ -162,12 +227,12 @@ function calcule() {
 
 function affichage(tab) {
     if(tab.length==0){
-        message.textContent =("aucune plante existe")
+        message.textContent =("aucune plante trouver")
     }else{
         message.textContent =""
     }
     listPlantes.replaceChildren()
-
+    
     tab.forEach(plant => {
         createCarte(plant)
         
@@ -253,7 +318,7 @@ function createCarte(plant) {
 }
 
 function ajouterPlante() {
-    let plantID = Date.now()
+    let plantID = `apt-${Date.now()}`
     let plante = {
         id:plantID,
         name: plantName.value,
@@ -267,7 +332,7 @@ function ajouterPlante() {
     }
 
     tab.unshift(plante)
-    console.log(tab);
+    
     
 
 }
@@ -300,8 +365,8 @@ function supprimerPLante(id) {
     setTimeout(() => {
             message.textContent=""
         }, 5000);
-
-    affichage(tab)
+    rechercheEtFiltrage(tab)
+    
 }
 
 function modifierPlante(id) {
@@ -339,14 +404,15 @@ function enregistrerModification(id) {
     setTimeout(() => {
             message.textContent=""
         }, 5000);
-    affichage(tab)
+    rechercheEtFiltrage(tab)
+    
 }
 
-function rechercheParNom() {
+function rechercheEtFiltrage(plantes=tab) {
     let nom = chercherPlant.value.toLowerCase().trim()
     let catégorie = filtreCatégorie.value
 
-    let res = tab.filter(plant => {
+    let res = plantes.filter(plant => {
 
         let nomCorrespond = plant.name.toLowerCase().includes(nom) || plant.scientificName.toLowerCase().includes(nom)
 
@@ -394,67 +460,48 @@ function tri(tab){
     
 }
 
-function validation() {
-
+function afficherConseil(temperature, precipitation, weatherCode) {
     
 
-    let isValid = true;
+    if (precipitation > 0 || weatherCode >= 50 && weatherCode <= 80) {
+        messageConseil.textContent = "Pluie détectée : réduisez ou suspendez l'arrosage extérieur.";
+    }
+    else if (temperature >= 30) {
+        messageConseil.textContent = "Forte chaleur : augmentez la surveillance de l'humidité du sol.";
+    }
+    else if (temperature <= 5) {
+        messageConseil.textContent = "Température basse : réduisez l'arrosage et protégez les plantes sensibles.";
+    }
+    else {
+        messageConseil.textContent = "Conditions normales : maintenez un arrosage régulier selon les besoins des plantes.";
+    }
 
     
-    if (!/^[A-Za-zÀ-ÿ ]{3,}$/.test(plantName.value.trim())) {
-        plantNameError.textContent = "Veuillez saisir uniquement des lettres (au moins 3 caractères)";
-        isValid = false;
-    } else {
-        plantNameError.textContent = "";
-    }
-
-
-    if (!/^[A-Za-zÀ-ÿ ]{3,}$/.test(nomScientific.value.trim())) {
-        nomScientificError.textContent = "Veuillez saisir uniquement des lettres (au moins 3 caractères)";
-        isValid = false;
-    } else {
-        nomScientificError.textContent = "";
-    }
-
-   
-    if (!/^\d+$/.test(plantQuantité.value) || plantQuantité.value <= 0) {
-        plantQuantitéError.textContent = "Quantité invalide";
-        isValid = false;
-    } else {
-        plantQuantitéError.textContent = "";
-    }
-
-  
-    if (plantPrix.value === "" || plantPrix.value <= 0) {
-        plantPrixError.textContent = "Prix invalide";
-        isValid = false;
-    } else {
-        plantPrixError.textContent = "";
-    }
-
-    return isValid;
 }
 
 async function getville(ville) {
-   
+   divMétéo.hidden=false
+   divMétéoErreur.hidden=true
     
     const url =`https://customer-geocoding-api.open-meteo.com/v1/search?apikey=&name=${ville}&count=1&language=en&format=json`
    try {
         const response = await fetch(url);
-
-        const data = await response.json();
         if(!response.ok){
             throw new Error("erreur lors de la recherche de la ville");
-            
         }
+        const data = await response.json();
+        
         if(data.results.length==0){
             throw new Error("ville introuvable");
             
         }
         if(data.results[0]){
-            console.log(data.results[0].name);
+            
+            météoPays.textContent=`${data.results[0].country}/`
             villeNom.textContent=(data.results[0].name);
             villeMetéo.textContent=(data.results[0].name);
+            divMétéo.hidden=false
+            divMétéoErreur.hidden=true
 
             let latitude = data.results[0].latitude
             let longitude = data.results[0].longitude
@@ -490,7 +537,8 @@ async function getWeather(latitude,longitude) {
         }
         const data = await response.json();
 
-        
+        divMétéoErreur.hidden=true
+        divMétéo.hidden =false
 
         chargementMétéo.textContent=""
         metéoVent.textContent=(`${data.current.wind_speed_10m} Km/h`)
@@ -509,25 +557,9 @@ async function getWeather(latitude,longitude) {
     
 }
 
-function afficherConseil(temperature, precipitation, weatherCode) {
-    
 
-    if (precipitation > 0 || weatherCode >= 50 && weatherCode <= 80) {
-        messageConseil.textContent = "Pluie détectée : réduisez ou suspendez l'arrosage extérieur.";
-    }
-    else if (temperature >= 30) {
-        messageConseil.textContent = "Forte chaleur : augmentez la surveillance de l'humidité du sol.";
-    }
-    else if (temperature <= 5) {
-        messageConseil.textContent = "Température basse : réduisez l'arrosage et protégez les plantes sensibles.";
-    }
-    else {
-        messageConseil.textContent = "Conditions normales : maintenez un arrosage régulier selon les besoins des plantes.";
-    }
-
-    
-}
 
 if(villeChercher.value==""){
         getville("Youssoufia")
     }
+
